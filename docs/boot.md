@@ -10,7 +10,8 @@ IDB database `trtos_boot_db`, store `trtos_boot_store`. Key = file name in the b
 2. `boot/trtos_boot_stub.js`: loads the components below, boots `/boot/trtos_kernel.js`, shows the menu on failure or with `?trtos_menu`. It resolves once booted or the menu is up.
 3. `boot/trtos_boot_os.js`: `boot(path)` reads a kernel from OPFS and runs it with `trtos_ctx = { readFile, path }`. `readFile` errors for missing files have `trtos_errno: 'ENOENT'`.
 - `boot/trtos_boot_menu.js`: retry, boot another OPFS path, run a user-supplied boot script (gets the same kind of `trtos_ctx`, `path` = file name), install rootfs.
-- `boot/trtos_boot_install.js`: parse rootfs tar, require `/sbin/init`, confirm, wipe all of OPFS, unpack. Permissions and owners are ignored.
+- `boot/trtos_boot_install.js`: parse rootfs tar, require the kernel stub and `trtos_root.img`, confirm, wipe all of OPFS, unpack. The rootfs tar is just the plain-OPFS contents; tar permissions are ignored (real ones are inside the image).
+- After changing anything in `boot/`, existing installs need `?trtos_reset` and the new boot tar.
 - `boot/trtos_boot_tar.js`: ustar files and directories only; other entry types are rejected.
 
 ## First install
