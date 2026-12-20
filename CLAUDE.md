@@ -14,4 +14,5 @@ The project is entirely AI-written and AI-maintained. Code need only be clear to
 
 ## Commands
     git config core.hooksPath tools/hooks   # once per clone
-    python3 tools/check_docs.py   # builds and tests are in trtos-image
+    python3 tools/check_docs.py
+    node tools/test_pkg.mjs   # package components; the rest is built and tested in trtos-image
