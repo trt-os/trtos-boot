@@ -15,7 +15,7 @@ IDB database `trtos_boot_db`, store `trtos_boot_store`. Key = file name in the b
 - `boot/trtos_boot_tar.js`: ustar files and directories only; other entry types are rejected.
 
 ## First install
-Run build.py and serve.py, give the page `dist/trtos_boot.tar`, then in the menu pick `dist/trtos_rootfs.tar`, then Retry boot.
+build.py compiles the shared libraries, then the programs against them (and a static `trtos_hello_static` for the test image), then builds both tars. Run build.py and serve.py, give the page `dist/trtos_boot.tar`, then in the menu pick `dist/trtos_rootfs.tar`, then Retry boot.
 
 ## Hosting
 Needs localhost or HTTPS plus headers `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp` (tools/serve.py sends them).
