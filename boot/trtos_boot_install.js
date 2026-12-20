@@ -2,7 +2,8 @@
 const { tar } = trtos_ctx;
 async function run(file) {
   const entries = tar.parse(new Uint8Array(await file.arrayBuffer()));
-  if (!entries.some(e => e.path === 'sbin/init')) throw Error('not a rootfs: no /sbin/init');
+  for (const need of ['boot/trtos_kernel.js', 'trtos_root.img'])
+    if (!entries.some(e => e.path === need)) throw Error('not a rootfs: no ' + need);
   if (!confirm('Erase ALL files in OPFS and install ' + file.name + '?')) return 'Install cancelled.';
   const root = await navigator.storage.getDirectory();
   const names = [];
