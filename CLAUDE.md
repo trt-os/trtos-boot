@@ -1,5 +1,5 @@
 # trtos-boot
-Boot scripts run by the page (not part of the OS; don't call it the OS). Part of trtos (a Unix-like OS inside Chromium), see https://github.com/trt-os/trtos for the overview and the list of repos.
+Boot scripts run by the page (not part of the OS; don't call it the OS). Part of trtos (a Unix-like OS inside Chromium), see https://github.com/trt-os/trtos-pages for the overview and the list of repos.
 The project is entirely AI-written and AI-maintained. Code need only be clear to an AI session; don't overcomplicate it.
 
 ## Docs must never go stale
